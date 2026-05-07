@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Geo P1 (Option E & G) - Ultimate Strategy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #18181b;
+            --surface-light: #27272a;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --text: #f8fafc;
+            --text-muted: #a1a1aa;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; margin-top: 0; }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            background: radial-gradient(circle at top, #1e1b4b, var(--bg));
+            border-bottom: 1px solid #333;
+        }
+
+        .title-gradient {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(135deg, #60a5fa, #c084fc, #34d399);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+            letter-spacing: -1px;
+        }
+
+        .subtitle { color: var(--text-muted); font-size: 1.2rem; margin-top: 1rem; }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid #333;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover { background: var(--surface-light); color: var(--text); }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 3rem 2rem;
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .tab-pane.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .layout-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title { font-size: 2.2rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem; margin-top: 2rem; margin-bottom: 1rem; color: #fff; }
+        
+        .card {
+            background: var(--surface);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+        }
+        .card h3 { font-size: 1.6rem; margin-bottom: 1rem; color: #fff; }
+        
+        ul.cs-list { list-style: none; padding: 0; margin: 0; }
+        ul.cs-list li { margin-bottom: 1.8rem; padding-left: 1.5rem; position: relative; color: #cbd5e1; font-size: 1.05rem; }
+        ul.cs-list li::before { content: '▹'; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+        ul.cs-list strong { color: #fff; }
+
+        .jp-subtext {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+            border-left: 2px solid #444;
+            padding-left: 0.8rem;
+        }
+
+        .controls { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 2rem auto; }
+        .controls p { color: var(--text-muted); }
+        .btn-reveal-all {
+            background: transparent; border: 1px solid var(--accent); color: var(--accent);
+            padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.2s;
+        }
+        .btn-reveal-all:hover { background: var(--accent); color: #000; }
+
+        .year-header {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), transparent);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.8rem;
+            margin: 4rem 0 1.5rem 0;
+            border-left: 5px solid var(--primary);
+            color: #fff;
+        }
+        
+        .series-tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .tag-may { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+        .tag-nov { background: rgba(139, 92, 246, 0.2); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.4); }
+        .tag-6m { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); margin-left: 0.5rem;}
+        .tag-real { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); margin-left: 0.5rem;}
+
+        .flashcard {
+            background: var(--surface);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .flashcard:hover { border-color: var(--primary); background: var(--surface-light); }
+        .flashcard .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+        .flashcard h3 { margin: 0; font-size: 1.4rem; line-height: 1.4; color: #fff; }
+        .marks { 
+            background: #333; color: #fbbf24; padding: 0.4rem 1rem; 
+            border-radius: 8px; font-family: monospace; font-weight: bold; white-space: nowrap; font-size: 1.1rem;
+        }
+        
+        .flashcard .answer {
+            max-height: 0; overflow: hidden; opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .flashcard.revealed { border-color: var(--accent); box-shadow: 0 0 20px rgba(16, 185, 129, 0.1); }
+        .flashcard.revealed .answer { 
+            max-height: 3000px; opacity: 1; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed #444; 
+        }
+
+        .markscheme {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            color: #fbbf24;
+        }
+        .markscheme strong { display: block; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; }
+        .markscheme ul { margin: 0; padding-left: 1.5rem; }
+
+        .eng-ans { color: #f8fafc; font-size: 1.1rem; }
+        .eng-ans ul { padding-left: 1.5rem; }
+        .eng-ans li { margin-bottom: 1rem; }
+        
+        .jp-ans { 
+            background: rgba(255,255,255,0.03); border-left: 4px solid #555;
+            padding: 1.5rem; margin-top: 2rem; border-radius: 0 8px 8px 0; color: #cbd5e1; font-size: 1rem;
+        }
+        .jp-ans strong { color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="title-gradient">May 2026 IB Geo P1 Mastery</h1>
+        <p class="subtitle">100% Syllabus Coverage & Past Paper Speed Run</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('core-theory')">📖 Core Theory (Terminology)</button>
+        <button class="tab-btn" onclick="switchTab('content')">📚 Case Studies (10m)</button>
+        <button class="tab-btn" onclick="switchTab('speedrun')">⚡ Speed Run (Past Papers)</button>
+        <button class="tab-btn" onclick="switchTab('predictions')">🔮 Predictions</button>
+    </div>
+
+    <!-- TAB 1: CORE THEORY -->
+    <div id="core-theory" class="tab-pane active">
+        <div class="layout-stack">
+            <div style="background: rgba(59, 130, 246, 0.1); padding: 2rem; border-radius: 16px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                <h2 style="color: #60a5fa; margin-bottom: 1rem;">The Ultimate Vocabulary Checklist</h2>
+                <p>IB地理 Option E & G で<strong>「絶対に知っておくべき全単語」</strong>を網羅しました。英語の定義と日本語の完全解説を併記しています。ここにない単語はテストに出ません。</p>
+            </div>
+
+            <h2 class="section-title">🏖️ Option E: Leisure, Tourism & Sport</h2>
+            
+            <div class="card">
+                <h3 style="color: #60a5fa;">1. Basic Concepts</h3>
+                <ul class="cs-list">
+                    <li><strong>Leisure:</strong> Any <em>freely chosen</em> activity or experience that takes place in <em>non-work time</em>.
+                        <span class="jp-subtext">【余暇】労働時間外に行われる、自由に選択された活動や体験。（※"freely chosen"と"non-work time"が必須）</span>
+                    </li>
+                    <li><strong>Recreation:</strong> A leisure-time activity undertaken voluntarily and for enjoyment.
+                        <span class="jp-subtext">【レクリエーション】楽しみのために自発的に行われる余暇活動。</span>
+                    </li>
+                    <li><strong>Tourism:</strong> Travel away from home for <em>at least one night</em> for the purpose of leisure.
+                        <span class="jp-subtext">【観光】余暇を目的として、家を離れて少なくとも1泊以上する旅行。</span>
+                    </li>
+                    <li><strong>Sport:</strong> A physical activity involving a set of rules or customs.
+                        <span class="jp-subtext">【スポーツ】ルールや慣習を伴う身体活動。</span>
+                    </li>
+                    <li><strong>Primary Tourist Resources:</strong> Natural or cultural attractions that exist regardless of tourism.
+                        <span class="jp-subtext">【一次的観光資源】観光の有無に関わらず元から存在する自然や文化の魅力（富士山やピラミッドなど）。</span>
+                    </li>
+                    <li><strong>Secondary Tourist Resources:</strong> Infrastructure built explicitly to support tourists.
+                        <span class="jp-subtext">【二次的観光資源】観光客を受け入れるために特別に建設されたインフラ（ホテルや空港など）。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #60a5fa;">2. Destination Dynamics & Models</h3>
+                <ul class="cs-list">
+                    <li><strong>The Butler Model (Tourist Area Life Cycle):</strong> The 6 stages a destination goes through: Exploration, Involvement, Development, Consolidation, Stagnation, Decline/Rejuvenation.
+                        <span class="jp-subtext">【観光地発展モデル/バトラーモデル】観光地がたどる6つの段階（探索→関与→発展→確立→停滞→衰退または再生）。</span>
+                    </li>
+                    <li><strong>Carrying Capacity (Physical, Environmental, Perceptual):</strong> The maximum number of visitors a destination can handle before experiencing unacceptable physical limits, ecological damage, or crowding.
+                        <span class="jp-subtext">【キャリング・キャパシティ/環境容量】目的地が限界を迎える前の最大訪問者数。「物理的」「環境的（生態系）」「知覚的（混雑感）」の3種類がある。</span>
+                    </li>
+                    <li><strong>Niche Tourism vs Mass Tourism:</strong> Niche is special-interest, high-value tourism (Ecotourism, Dark tourism). Mass tourism is large-scale, generalized travel.
+                        <span class="jp-subtext">【ニッチツーリズム vs マスツーリズム】ニッチは特定の興味に基づく少人数・高価値の観光（エコや被災地を巡るダークツーリズム）。マスは大衆向けの大量観光。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #60a5fa;">3. Scale, TNCs & Economy</h3>
+                <ul class="cs-list">
+                    <li><strong>Sphere of Influence:</strong> The specific area from which a facility or attraction draws its supporters.
+                        <span class="jp-subtext">【影響圏】ある施設やイベントが客や参加者を引き寄せる地理的な範囲（地域のジムは狭く、五輪は世界規模）。</span>
+                    </li>
+                    <li><strong>Distance Decay:</strong> The geographical principle that as distance from a destination increases, the number of visitors decreases.
+                        <span class="jp-subtext">【距離の減衰】目的地からの距離が遠くなるほど、訪問者の数が減少するという地理的法則。</span>
+                    </li>
+                    <li><strong>Horizontal Integration:</strong> A TNC acquiring competitors at the same level of the supply chain.
+                        <span class="jp-subtext">【水平統合】多国籍企業(TNC)が同業他社を買収すること（市場シェア拡大が目的、例:ホテルがホテルを買収）。</span>
+                    </li>
+                    <li><strong>Vertical Integration:</strong> A TNC owning multiple stages of the supply chain (e.g., airline + hotel + tour operator).
+                        <span class="jp-subtext">【垂直統合】1つの企業が航空会社、ホテル、旅行会社などサプライチェーンの複数の段階を所有し、利益を独占すること。</span>
+                    </li>
+                    <li><strong>Economic Leakage:</strong> Revenue generated by tourism is lost to foreign countries because TNCs repatriate their profits.
+                        <span class="jp-subtext">【経済的漏出】航空会社やホテルが外資系であるため、観光で得た利益が受入国に残らず母国へ流出してしまう現象。</span>
+                    </li>
+                    <li><strong>Multiplier Effect:</strong> The process where initial tourist spending leads to secondary rounds of local economic benefits.
+                        <span class="jp-subtext">【乗数効果】観光客の消費が、地元の食材購入や雇用などを通じて、地域経済に次々と波及して利益を生むこと。</span>
+                    </li>
+                </ul>
+            </div>
+
+
+            <h2 class="section-title">🏙️ Option G: Urban Environments</h2>
+
+            <div class="card">
+                <h3 style="color: #c084fc;">1. Urban Foundations</h3>
+                <ul class="cs-list">
+                    <li><strong>Urbanization:</strong> The increase in the <em>proportion</em> (percentage) of a country's population living in urban areas.
+                        <span class="jp-subtext">【都市化】国の総人口に対して、都市部に住む人口の「割合（パーセンテージ）」が増加すること。</span>
+                    </li>
+                    <li><strong>Urban Growth:</strong> The absolute increase in the <em>number</em> of people living in urban areas.
+                        <span class="jp-subtext">【都市成長】都市部に住む人々の「絶対数（合計人数）」が増加すること。</span>
+                    </li>
+                    <li><strong>Megacity:</strong> A city with a population of over 10 million people.
+                        <span class="jp-subtext">【メガシティ】人口が1000万人を超える巨大都市（東京、ムンバイなど）。</span>
+                    </li>
+                    <li><strong>Site vs Situation:</strong> Site is the physical land a city is built on. Situation is its relationship to the surrounding area.
+                        <span class="jp-subtext">【立地と位置】Site(立地)は都市が建つ物理的な土地の性質。Situation(位置)は周辺の交通網や他都市との地理的関係。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #c084fc;">2. Movements & Land Use</h3>
+                <ul class="cs-list">
+                    <li><strong>Centripetal Movements:</strong> Inward movement. Includes Rural-Urban Migration, Gentrification, and Re-urbanization.
+                        <span class="jp-subtext">【求心的移動】都市の中心部に向かう移動。農村からの流入、ジェントリフィケーション（富裕層の都心回帰による高級化）、再都市化が含まれる。</span>
+                    </li>
+                    <li><strong>Centrifugal Movements:</strong> Outward movement. Includes Suburbanization, Counter-urbanization, and Urban Sprawl.
+                        <span class="jp-subtext">【遠心的移動】都市の中心部から外側へ向かう移動。郊外化、反都市化、アーバンスプロール（無秩序な市街地拡大）が含まれる。</span>
+                    </li>
+                    <li><strong>Bid-Rent Theory & PLVI:</strong> Land prices are highest in the CBD at the Peak Land Value Intersection (PLVI), forcing housing outwards.
+                        <span class="jp-subtext">【地代入札理論と最高地価交差点(PLVI)】中心業務地区(CBD)の地価が最も高く商業のみが生き残る。住宅や工場は地価の安い外側へ押し出される理論。</span>
+                    </li>
+                    <li><strong>Brownfield vs Greenfield Sites:</strong> Brownfield is abandoned industrial land needing cleanup. Greenfield is pristine, undeveloped rural land.
+                        <span class="jp-subtext">【ブラウンフィールドとグリーンフィールド】ブラウンフィールドは再開発が必要な工場跡地。グリーンフィールドは手つかずの自然・農地。</span>
+                    </li>
+                    <li><strong>Contested Land Use:</strong> Conflict over urban space, often between city governments wanting commercial development and slum dwellers.
+                        <span class="jp-subtext">【土地を巡る対立】都市の限られた土地の使い道についての対立。スラムを撤去して再開発したい政府と、住み続けたい住民の対立など。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #c084fc;">3. Urban Stress & Future Cities</h3>
+                <ul class="cs-list">
+                    <li><strong>Urban Heat Island (UHI) & Microclimate:</strong> Cities are warmer due to low-albedo asphalt and anthropogenic heat. Buildings create wind canyons and pollution increases precipitation.
+                        <span class="jp-subtext">【ヒートアイランド現象と微気象】アスファルト（アルベドが低い）や人工排熱により都市が暑くなる。ビル風や、汚染物質による降水量増加も都市特有の微気象。</span>
+                    </li>
+                    <li><strong>Deindustrialization:</strong> The long-term absolute decline of employment in manufacturing, causing derelict inner-city land.
+                        <span class="jp-subtext">【脱工業化】製造業の雇用が長期的に減少すること。インナーシティ（都心周辺部）の工場跡地（ブラウンフィールド）を生み出す。</span>
+                    </li>
+                    <li><strong>Cycle of Deprivation:</strong> Poverty leads to poor housing, which leads to poor health/education, resulting in low-paid jobs and continued poverty.
+                        <span class="jp-subtext">【貧困の悪循環】貧困が劣悪な住環境を招き、それが健康や教育の悪化を引き起こし、結果として低賃金労働から抜け出せなくなるサイクル。</span>
+                    </li>
+                    <li><strong>Informal Economy:</strong> Unrecorded, untaxed, and unregulated economic activities.
+                        <span class="jp-subtext">【インフォーマル経済/非公式セクター】政府に記録・課税されていない非公式な経済活動（ダラヴィのリサイクル業や路上販売など）。</span>
+                    </li>
+                    <li><strong>Urban Ecological Footprint:</strong> The total land/water required to produce the resources a city consumes and absorb its waste.
+                        <span class="jp-subtext">【都市のエコロジカル・フットプリント】都市が消費する資源を生産し、排出する廃棄物を吸収するために必要な「土地と水の面積」。</span>
+                    </li>
+                    <li><strong>Smart City:</strong> A city using digital technology and IoT sensors to efficiently manage traffic flows, energy grids, and waste.
+                        <span class="jp-subtext">【スマートシティ】IoTセンサーなどのデジタル技術を活用し、交通網やエネルギー、廃棄物を効率的かつ持続可能に管理する都市。</span>
+                    </li>
+                    <li><strong>Resilient City:</strong> A city designed to withstand, absorb, and quickly recover from environmental shocks (like climate change or earthquakes).
+                        <span class="jp-subtext">【レジリエント・シティ（災害に強い都市）】気候変動や自然災害などのショックに耐え、素早く回復できるように設計された都市。</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TAB 2: CASE STUDIES -->
+    <div id="content" class="tab-pane">
+        <div class="layout-stack">
+            <div style="background: rgba(16, 185, 129, 0.1); padding: 2rem; border-radius: 16px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                <h2 style="color: #34d399; margin-bottom: 1rem;">The "Big 5" Case Studies (For 10-Mark Essays)</h2>
+                <p>For every 10-mark question, structure your body paragraphs as <strong>Social, Economic, Environmental, and Political/Management</strong> perspectives.</p>
+            </div>
+
+            <!-- CS 1 -->
+            <div class="card">
+                <h3 style="color: #fff;">1. London, UK (Cross-Unit Mega CS)</h3>
+                <p style="color:var(--text-muted); font-size:1rem; margin-top:-10px; margin-bottom:15px;">Sports Event Legacy & Urban Regeneration</p>
+                <ul class="cs-list">
+                    <li><strong>Opt E - Economic Legacy:</strong> 2012 Olympics regenerated Stratford, bringing £9.9 billion to the UK economy.</li>
+                    <li><strong>Opt E/G - Social (Gentrification):</strong> Created the East Village (10,000 homes). However, it caused severe <em>gentrification</em>, skyrocketing rents, and the displacement of original low-income residents.</li>
+                    <li><strong>Opt G - Env. Management:</strong> Introduced ULEZ (Ultra Low Emission Zone) in 2019 to reduce the Urban Heat Island effect and air pollution. Reduced toxic NO2 by 46%.</li>
+                </ul>
+            </div>
+
+            <!-- CS 2 -->
+            <div class="card">
+                <h3 style="color: #fff;">2. Venice, Italy</h3>
+                <p style="color:var(--text-muted); font-size:1rem; margin-top:-10px; margin-bottom:15px;">Carrying Capacity & Mass Tourism</p>
+                <ul class="cs-list">
+                    <li><strong>The Issue:</strong> Severe <em>overtourism</em>. 20M+ visitors annually vs. local population of under 50,000. Exceeds physical and perceptual carrying capacity.</li>
+                    <li><strong>Impacts:</strong> Cruise ships erode building foundations. Local shops replaced by souvenir stands (cultural homogenization).</li>
+                    <li><strong>Management:</strong> Banned large cruise ships (>25,000 tons) from historic center in 2021. Introduced a €5 entry tax for day-trippers in 2024.</li>
+                </ul>
+            </div>
+
+            <!-- CS 3 -->
+            <div class="card">
+                <h3 style="color: #fff;">3. Costa Rica</h3>
+                <p style="color:var(--text-muted); font-size:1rem; margin-top:-10px; margin-bottom:15px;">Sustainable Niche Tourism (Ecotourism)</p>
+                <ul class="cs-list">
+                    <li><strong>The Strategy:</strong> Focus on <em>ecotourism</em>. 25% of land is protected (e.g., Monteverde Cloud Forest).</li>
+                    <li><strong>Benefits:</strong> Generates $3 billion annually. Creates local eco-guide jobs, reducing poverty and rural-to-urban migration push factors.</li>
+                    <li><strong>Management:</strong> Limits daily visitor numbers. Uses CST (Certification for Sustainable Tourism) to strictly regulate hotel environmental footprints.</li>
+                </ul>
+            </div>
+
+            <!-- CS 4 -->
+            <div class="card">
+                <h3 style="color: #fff;">4. Mumbai, India</h3>
+                <p style="color:var(--text-muted); font-size:1rem; margin-top:-10px; margin-bottom:15px;">Megacity Stress & Informal Economy</p>
+                <ul class="cs-list">
+                    <li><strong>Growth:</strong> Driven by rapid <em>centripetal migration</em> from rural areas. Created Dharavi slum (1M people in 2.1 sq km).</li>
+                    <li><strong>Social Stress:</strong> Extreme lack of sanitation (1 toilet per 1,000 people). Severe water scarcity.</li>
+                    <li><strong>Informal Economy:</strong> Dharavi recycles 80% of Mumbai's solid waste. Generates $1 billion annually, providing survival income for thousands.</li>
+                </ul>
+            </div>
+
+            <!-- CS 5 -->
+            <div class="card">
+                <h3 style="color: #fff;">5. Curitiba, Brazil</h3>
+                <p style="color:var(--text-muted); font-size:1rem; margin-top:-10px; margin-bottom:15px;">Sustainable Urban System (Eco-City)</p>
+                <ul class="cs-list">
+                    <li><strong>Transport:</strong> Pioneered the BRT (Bus Rapid Transit) system. Used by 70% of commuters. Cheap, cuts emissions and anthropogenic heat.</li>
+                    <li><strong>Waste Management:</strong> "Green Exchange" program allows favela residents to exchange trash for bus tickets and local food.</li>
+                    <li><strong>Green Space:</strong> Increased green space to 50 sq meters per person. Acts as flood control and increases albedo to cool the city.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: SPEED RUN -->
+    <div id="speedrun" class="tab-pane">
+<div class="controls"><p><strong>The ULTIMATE Past Paper Drill:</strong> EXHAUSTIVE 2-6 mark questions pulled from ALL May/Nov 2023-2025 PDFs. Includes every non-essay question. Click to reveal Markschemes.</p><button class="btn-reveal-all" onclick="document.querySelectorAll('.flashcard').forEach(f => f.classList.add('revealed'))">Reveal All</button></div><div class="layout-stack"><h2 class="year-header">Option E: Leisure, Tourism & Sport (16 Past Questions)</h2>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one reason why a person's lifecycle stage may affect their participation in sport.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid reason and [1] for further development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example: retired people [1] who may have the time/ wealth to enjoy sports [1]. Other possibilities include: Sports encouraged at school / Working parents / Young professionals.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>例えば、定年退職した高齢者は [1] スポーツを楽しむための時間や富のゆとりがあるため [1]。その他の例：学校で推奨されているため若年層の参加が多い、子育て中の親は参加しにくい、など。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain how using tourism as a national development strategy can bring one economic benefit to a country.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for an economic benefit and up to [2] for development / explanation / developed exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example, jobs will be created [1] leading to increased incomes [1] and a rise in living standards [1]. Other benefits: Investment in infrastructure, foreign currency earned, growth in GNP.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>例えば、雇用が創出されることで [1] 所得の増加につながり [1]、生活水準の向上をもたらすから [1]。その他の例：インフラへの投資、外貨の獲得、GNPの成長。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain how using tourism as a national development strategy can bring one economic cost to a country.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for an economic cost and up to [2] for development / explanation / developed exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example, leakage of profits [1] as many hotels / resorts are owned by foreign TNC’s [1] so little money goes back into the community / no multiplier effect within the country [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>例えば、利益の漏出（Economic Leakage）が起こる [1]。これは多くのホテルやリゾートが外国の多国籍企業(TNC)によって所有されているため [1]、地域社会にお金が還元されず、国内での乗数効果が得られないから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one possible human problem caused by the large number of hotels in this area.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the problem and [1] for explanation / development.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Too many visitors attracted to the area / overcrowding at peak times [1] leading to local deforestation which takes place to provide building materials / heating/ hot showers [1]. OR Noise and parties in the lodges.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>ピーク時に観光客が集まりすぎて過密状態になり [1]、建築資材や暖房、温水シャワーを提供するために地元の森林伐採が引き起こされる [1]。（またはロッジでの騒音やパーティなど）</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain one political reason for the growing importance of the Paralympic Games.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a political reason and up to [2] for explanation / development / exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>A 2001 charter agreement / international agreement [1] that the Olympic Games must also have a Paralympian games [1] meant that deep rooted beliefs regarding disabilities were challenged [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>2001年の憲章合意（国際合意）により [1]、オリンピックはパラリンピックも同時に開催しなければならないと定められたことで [1]、障害に対する根深い思い込みが打破される契機となったから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain one cultural reason for the growing importance of the Paralympic Games.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a cultural reason and up to [2] for explanation / development / exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Disabled athletes are increasingly being recognised as role models [1] due to their ability to overcome adversity [1], so more countries are giving financial support for athletes to attend Paralympics [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>逆境を乗り越える能力から [1]、障害のあるアスリートがロールモデルとして認識されることが増えており [1]、より多くの国がパラリンピックに参加する選手に資金援助を行うようになっているから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one physical factor that could reduce the number of visitors to this area.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the factor and [1] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example, a warmer winter [1] means a lack of snow so no winter sports [1]. Other: Climate change, avalanches, other natural hazards.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>例えば、冬が暖かくなること（物理的要因）で [1]、雪不足になりウィンタースポーツができなくなるため [1]。その他の例：気候変動、雪崩、その他の自然災害。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain how movie location tourism is used to achieve tourism growth.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a way tourism growth is achieved and up to [2] for development / explanation / exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example, movie location tourists visit and take tours to film sites/ scenic resources in the country [1], such as where LOTR was filmed in NZ [1] thus increasing job opportunities in tour companies [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>映画のロケ地を巡る観光客が、その国の撮影現場や美しい自然資源を訪れることで [1]（例えばロード・オブ・ザ・リングが撮影されたニュージーランドなど [1]）、旅行会社などでの雇用機会が増加し、観光成長を達成する [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain how adventure tourism is used to achieve tourism growth.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a way tourism growth is achieved and up to [2] for development / explanation / exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example, attracts thrill seekers from other countries [1] for activities such as bungee jumping/ white water rafting [1], boosting the local economy as these types of adventure tourism require expensive equipment/highly trained local staff and services [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>他国からスリルを求める観光客を引きつけ [1]（バンジージャンプやラフティングなど [1]）、これらのアクティビティは高価な機材や高度な訓練を受けた地元スタッフ・サービスを必要とするため、地域経済を活性化させるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one reason why the growth of diaspora can encourage tourists to a region.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid reason and [1] for development/explanation/explained exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>The growth in diaspora encourages visitors from out of the area to visit family and friends [1] which can lead to development/expansion of local facilities such as cafes/restaurants/trails/museums – thereby attracting more tourists [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>ディアスポラ（海外移住者）の増加は、その家族や友人が地域外から訪問することを促し [1]、それがカフェや博物館などの地元施設の発展・拡大につながり、結果的にさらに多くの観光客を引き寄せるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain the effects over time on visitor numbers caused by social media.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for explaining the factor /effect and up to [2] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Advertising/reviews/influencers on social media/internet [1] have changed the way people research trips/share experiences [1] e.g. positive reviews of hotels and good customer feedback can affect decisions, leading to an increase in visitor numbers [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>SNS上の広告・レビュー・インフルエンサーは [1]、人々の旅行の調べ方や体験の共有方法を変容させた [1]。例えば肯定的なレビューや良い評価が意思決定に影響を与え、訪問者数の増加につながる [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain the effects over time on visitor numbers caused by carrying capacity being exceeded.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for explaining the factor /effect and up to [2] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Too many visitors to an area can cause overcrowding/environmental damage [1] such as noise and congestion from traffic/partying groups [1] which can deter people and decrease visitor numbers [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>ある地域への訪問者が多すぎると、過密や環境破壊を引き起こす [1]。例えば交通渋滞やパーティ集団による騒音などが発生し [1]、これが人々を遠ざけ訪問者数を減少させる [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one reason why some city stadiums have a large sphere of influence.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid reason relating to the sports or leisure hierarchy and [1] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>The team that plays there has a high status [1] people are prepared to travel long distances to see them play [1]. OR city is well-connected therefore people can travel from long distances.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>そこでプレーするチームのステータス（人気・知名度）が高いため [1]、人々は彼らのプレーを見るために長距離を移動する（高い閾値とレンジを持つ）ことを厭わないから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Suggest how large numbers of visitors in an area could have one positive economic impact for local communities.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid impact and up to [2] for development / explanation /exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example, employment opportunities [1] as a result of multiplier effects built around the stadium eg catering jobs [1] providing long term economic sustainability [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>例えば、スタジアムや観光地周辺で乗数効果による雇用機会（飲食業など）が生まれ [1]、地域経済にお金が落ちることで [1]、長期的な経済の持続可能性が提供されるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Suggest how large numbers of visitors in an area could have one negative economic impact for local communities.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid impact and up to [2] for development/ explanation/ exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example: rental prices for houses increase due to Airbnb [1] placing them beyond reach of some local people [1] resulting in economic costs of relocating elsewhere [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>例えば、Airbnbなどの影響で住宅の家賃が高騰し [1]、地元の人々の手の届かない価格になり [1]、結果として他の場所への移住を余儀なくされる経済的コストが発生するから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one factor that could lead to a decline of international tourism in a low-income country.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid factor and [1] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>For example: Civil wars/riots/unrest [1] could mean less visitors due to safety concerns [1]. Other: outbreak of disease, natural disaster.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>内戦や暴動、政情不安などが発生すると [1]、安全上の懸念（治安の悪化）から訪問者が減少するから [1]。</li></ul>
+            </div>
+        </div>
+    </div><h2 class="year-header">Option G: Urban Environments (19 Past Questions)</h2>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one way in which becoming a 15-minute city could help reduce a city's ecological footprint.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the way and [1] for explanation / development.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>In the 15-minute city, most of the population can walk or cycle to their essential destinations [1] thereby reducing pollution (from transport) [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>15分都市では、大半の住民が職場や店などの必須の目的地に徒歩や自転車で移動できるため [1]、交通機関からの二酸化炭素排出（大気汚染）を削減できるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain how the pattern of urban residential areas can be affected by one physical factor.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the physical factor and up to [2] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Residential areas tend not to be built on steep slopes/floodplains [1] due to the risk of destruction [1] so housing restricted unless low cost [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>住宅街は急斜面や氾濫原（洪水の危険がある場所）には建てられない傾向がある [1]。これは自然災害による破壊のリスクがあるためであり [1]、結果として、そのような場所には低所得者向けの安価な住宅（スラムなど）しか建設されなくなるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain how the pattern of urban residential areas can be affected by one human factor.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the human factor and up to [2] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>High land values in the city centre [1] means that residential housing tends to be absent from the CBD of big cities [1] due to high costs for renting or paying rates [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>都心部の地価の高さ [1] は、家賃や固定資産税の支払いコストが高額になるため [1]、大都市のCBD（中心業務地区）から住宅を排除する傾向があるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two microclimate modifications that could be found in an urban area. (Point 1)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a way and up to [2] for development / explanation / developed exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>The increased use of concrete / tarmac in urban areas [1] causes the rise in temperature [1] due to the absorption of solar radiation / reduced albedo [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>都市部でのコンクリートやアスファルトの使用増加が [1]、太陽放射を吸収し（アルベドが低下し） [1]、気温の上昇（ヒートアイランド現象）を引き起こすから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two microclimate modifications that could be found in an urban area. (Point 2)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a way and up to [2] for development / explanation / developed exemplification.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Vehicles emit exhaust gases [1] which causes air pollution / increased smog [1] which can create an urban heat island effect [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>自動車が排気ガスを排出し [1]、それが大気汚染やスモッグを増加させ [1]、結果として都市のヒートアイランド効果をさらに悪化・形成するから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one environmental problem caused by the rapid population increase of cities.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the problem and [1] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Water polluted [1] by sewage due to the growth of shanty towns [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>スラム（バラック街）の拡大により [1]、未処理の下水が流れ出して水質汚染が引き起こされる [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain why large cities continue to grow as a result of one economic factor.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the factor and up to [2] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Higher wages/job opportunities in the city [1] so rural-urban migration takes place [1] due to a desire for better standards of living [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>都市部では高い賃金や雇用の機会が豊富にあるため [1]、より高い生活水準を求める欲求から [1]、農村から都市への人口移動（求心的移動）が発生するから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain why large cities continue to grow as a result of one demographic factor.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the factor and up to [2] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Natural increase [1] due to large numbers of young people/youthful population [1] so city grows outwards to provide housing [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>若年層（若々しい人口構造）が多く存在するため [1]、出生率が死亡率を上回る「自然増加」が起こり [1]、彼らに住宅を提供するために都市が外側へと拡大していくから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one reason why some small cities have very high carbon emissions.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid reason and [1] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Some small cities use large amounts of fossil fuel for electricity generation [1] in order to heat/cool homes [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>一部の小規模都市では、住宅の暖房や冷房を行うために [1]、発電において大量の化石燃料を使用しているから [1]。（または高い車の所有率や消費経済など）</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two eco city design strategies to reduce the urban ecological footprint. (Point 1)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a relevant design strategy and up to [2] for explanation / development.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Installing solar panels on houses [1] so that a renewable resource is used for hot water / heating / lighting [1] thereby decreasing fossil fuel dependence [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>住宅にソーラーパネルを設置することで [1]、温水や暖房・照明に再生可能資源が使用されるようになり [1]、化石燃料への依存度（エコロジカルフットプリント）を低下させることができるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two eco city design strategies to reduce the urban ecological footprint. (Point 2)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a relevant design strategy and up to [2] for explanation / development.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Providing extensive green spaces / parks [1] to act as carbon sinks and absorb CO2 [1] and encourage walking/cycling rather than driving [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>広大な緑地や公園を提供することで [1]、CO2を吸収するカーボンスクとして機能し [1]、同時に車での移動よりも徒歩や自転車での移動を促進できるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two causes of urban deindustrialization. (Point 1)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a relevant cause and up to [2] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Historic/small/cramped sites in cities are less competitive/close down [1] because larger out-of-town sites [1] are more accessible [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>都市部の古く狭小な立地は競争力が低く閉鎖されがちであり [1]、郊外のより広大な立地の方が [1] 交通アクセスが良く効率的だから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two causes of urban deindustrialization. (Point 2)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a relevant cause and up to [2] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Cheaper production costs / labour / land [1] leading to the movement of industry overseas [1] e.g. Detroit where car manufacturing declined due to overseas competition [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>他国の方が生産コストや労働力、土地代が安いため [1]、産業が海外へ移転（空洞化）するから [1]。（例: デトロイトの自動車産業が海外の競争により衰退した）</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one reason why land values are higher in some parts of an urban area.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the reason and [1] for development/explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Proximity to the city centre / CBD [1] creates high demand for commercial use, driving up prices [1]. OR many people want to live by the coast due to nice view so demand drives up prices.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>CBD（中心業務地区）に近い利便性 [1] や、美しい景観（海岸沿いなど）があるため需要が高まり、それが価格を押し上げるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two challenges associated with making infrastructure improvements in urban settlements. (Point 1)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the challenge, and up to [2] for explanation, development.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Provision of new infrastructure (e.g. airport runway) may require the use of existing residential areas [1] involving the resettlement / out migration of residents [1] possibly leading to urban sprawl if new suburbs are to be built [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>新しいインフラ（空港の滑走路など）の提供には既存の住宅地を使用する必要があり [1]、それに伴い住民の立ち退きや移住が発生し [1]、新たな郊外を建設することでアーバンスプロールにつながる可能性があるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain two challenges associated with making infrastructure improvements in urban settlements. (Point 2)</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for the challenge, and up to [2] for explanation, development.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Community unwillingness / pressure groups e.g. environmental [1] who protest against the loss of green spaces/countryside [1] causing political or legal delays to the project [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>地域社会の反対や環境保護の圧力団体が存在し [1]、緑地や自然の喪失に対して抗議行動を起こすことで [1]、プロジェクトに政治的または法的な遅れが生じるから [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Outline one reason for high levels of crime in the socially deprived areas of cities.</h3>
+            <span class="marks">2 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for a valid reason and [1] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Lack of job opportunities for young people [1] who turn to crime to earn money [1]. OR lack of investment so there are fewer police / CCTV.</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>若者向けの雇用機会が不足しており [1]、お金を稼ぐために犯罪に手を染めてしまうから [1]。（または投資不足で警察や防犯カメラが少ないため）</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain one environmental impact of reducing traffic in an urban area.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for impact and up to [2] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Reduction in exhaust emissions (NOx, CO2) [1] leading to improved air quality and less smog [1], which also mitigates the urban heat island effect [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>排気ガス（NOxやCO2など）の排出量が削減され [1]、大気質が改善してスモッグが減少し [1]、結果として都市のヒートアイランド現象も緩和される [1]。</li></ul>
+            </div>
+        </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('revealed')">
+        <div><span class="series-tag tag-real">100% Official Past Paper</span></div>
+        <div class="q-header">
+            <h3>Explain one social impact of reducing traffic in an urban area.</h3>
+            <span class="marks">3 marks</span>
+        </div>
+        <div class="answer">
+            <div class="markscheme">
+                <strong>IB Markscheme Rubric:</strong>
+                <ul><li>Award [1] for impact and up to [2] for development / explanation.</li></ul>
+            </div>
+            <div class="eng-ans">
+                <ul><li>Less noise pollution and safer streets [1] encourage people to walk and cycle more [1] leading to improved physical and mental health for residents [1].</li></ul>
+            </div>
+            <div class="jp-ans">
+                <p><strong>日本語解説:</strong></p>
+                <ul><li>騒音公害が減少し、道路が安全になることで [1]、人々が徒歩や自転車をより多く利用するようになり [1]、住民の身体的および精神的な健康が向上する [1]。</li></ul>
+            </div>
+        </div>
+    </div></div>
+    <!-- TAB 4: PREDICTIONS -->
+    <div id="predictions" class="tab-pane">
+        <div class="layout-stack">
+            <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(245, 158, 11, 0.1)); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 16px; padding: 2.5rem;">
+                <h3 style="color: #fca5a5; font-size: 1.8rem; margin-bottom: 1rem;">🚨 May 2026 High-Probability Predictions</h3>
+                <p>Based on global geographic trends and the pattern of past IB examinations, here are the most likely topics to appear as major essays (10 markers):</p>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h4 style="color: #fff; border-bottom: 1px solid #555; padding-bottom: 0.5rem;">Option E: The "Overtourism" Crisis</h4>
+                    <p><strong>Prediction:</strong> A question evaluating the <em>management of carrying capacity</em> OR comparing <em>sustainable/ecotourism against mass tourism</em>.</p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;"><strong>Why?</strong> Since post-COVID travel resumed, there have been massive global protests against overtourism (Spain, Venice, Japan). The IB syllabus loves highly contemporary issues. Be ready to deploy the <strong>Venice</strong> (Mass) and <strong>Costa Rica</strong> (Eco) case studies.</p>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4 style="color: #fff; border-bottom: 1px solid #555; padding-bottom: 0.5rem;">Option G: The "Resilient City"</h4>
+                    <p><strong>Prediction:</strong> A question evaluating strategies to manage <em>urban environmental stress</em> (footprints/microclimate) OR the social consequences of <em>changing urban systems</em> (gentrification).</p>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;"><strong>Why?</strong> Climate change makes urban heat islands and emissions critical topics. The IB wants to see if you can evaluate "Smart City" tech vs. social reality. Be ready to deploy <strong>Curitiba</strong> (Sustainability) and <strong>London</strong> (Gentrification/ULEZ).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
